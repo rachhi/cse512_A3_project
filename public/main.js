@@ -53,7 +53,7 @@ async function createMap() {
 
   const colorScale = d3.scaleQuantize()
     .domain(d3.extent(Array.from(colorDataByFIPS.values())))
-    .range(d3.schemeBlues[9]);
+    .range(d3.schemePurples[9]);
 
   const counties = topojson.feature(us, us.objects.counties);
   const states = topojson.feature(us, us.objects.states);
