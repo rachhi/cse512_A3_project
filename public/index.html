@@ -11,7 +11,7 @@
   <title>Starter repository</title>
 
   <!-- Uncomment if using d3: -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script> -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 
   <!-- Uncomment if using Vega-Lite -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
@@ -35,6 +35,17 @@
     of the population is more than one mile or 20 miles away from the nearest food store, for urban and rural areas, respectively. The known presence of food deserts across the US, along
     with wealth variation, leads to the analysis of how average income and proximity to a food desert impacts overall health throughout the US. 
     The interactive map below depicts relative income and percentage of people living in a food desert for each county. Hover over any county of interest to see specific health-related data. 
+    <div id="observablehq-map-e6cb0f8b"></div>
+    <p>Credit: <a href="https://observablehq.com/d/2ed5a9ef61bc9360@172">Untitled by CSE-512</a></p>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+    <script type="module">
+    import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+    import define from "https://api.observablehq.com/d/2ed5a9ef61bc9360@172.js?v=4";
+    new Runtime().module(define, name => {
+      if (name === "map") return new Inspector(document.querySelector("#observablehq-map-e6cb0f8b"));
+    });
+</script>
   </p>
   <footer>
     <p>
