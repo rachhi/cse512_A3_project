@@ -5,4 +5,4 @@
 
 //Add touch tools
 
-//Generate mini graphs with income vs. 
+//Generate mini graphs with income 
