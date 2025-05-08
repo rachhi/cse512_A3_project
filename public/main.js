@@ -1,6 +1,6 @@
 // Function to load the JSON data
 async function loadData() {
-  const response = await fetch("all_data_health_social_outcomes@1.json");  // Change to correct path if needed
+  const response = await fetch("all_data_health_social_outcomes.json");  // Change to correct path if needed
   const raw = await response.json();
 
   const keys = Object.keys(raw);
