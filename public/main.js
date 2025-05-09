@@ -20,6 +20,10 @@ async function loadData() {
         }
       }
 
+      if (key === "metro") {
+        value = value === true || value === "true" || value === 1 || value === "1";
+      }
+
       row[key] = value;
     }
     return row;
@@ -77,18 +81,6 @@ async function drawMap(selectedVariable, metroFilter = "both") {
     .attr("viewBox", [0, 0, width, height])
     .attr("style", "max-width: 100%; height: auto;");
   
-  // Add SVG defs for hatch pattern
-const defs = svg.append("defs");
-
-defs.append("pattern")
-  .attr("id", "filteredPattern")
-  .attr("patternUnits", "userSpaceOnUse")
-  .attr("width", 6)
-  .attr("height", 6)
-  .append("path")
-  .attr("d", "M0,0 l6,6 M6,0 l-6,6")
-  .attr("stroke", "#999")
-  .attr("stroke-width", 1);
 
   const g = svg.append("g");
 
@@ -122,11 +114,12 @@ defs.append("pattern")
     (metroFilter === "metro" && data.metro !== true) ||
     (metroFilter === "rural" && data.metro !== false);
 
-  if (isFilteredOut) return "url(#filteredPattern)";
+  if (isFilteredOut) return "#999"; // Solid gray for filtered-out counties
 
   const val = colorDataByFIPS.get(+d.id);
   return val != null ? colorScale(val) : "#ccc";
 })
+
 
 
     .on("mouseover", function (event, d) {
