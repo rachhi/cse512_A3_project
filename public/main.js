@@ -28,6 +28,13 @@ async function loadData() {
   return customData;
 }
 
+const colorVariables = [
+  { value: "median_hh_income", label: "Median Household Income" },
+  { value: "pct_pop_in_fooddesert", label: "% in Food Desert" },
+  { value: "pct_obese", label: "Obesity Prevalence" }
+];
+
+
 let customData = [];
 let colorDataByFIPS = new Map();
 let countySelection;
