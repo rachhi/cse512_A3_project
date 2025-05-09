@@ -97,12 +97,31 @@ async function createMap() {
     .attr("stroke-width", 1)
     .attr("d", path);
 
-  const zoom = d3.zoom()
+    const zoom = d3.zoom()
     .scaleExtent([1, 8])
-    .on("zoom", (event) => g.attr("transform", event.transform));
-
+    .on("zoom", (event) => {
+      g.attr("transform", event.transform);
+    });
+  
+  const initialTransform = d3.zoomIdentity;
+  
+  // Apply zoom behavior
   svg.call(zoom);
-
+  
+  // Double-click resets zoom
+  svg.on("dblclick.zoom", () => {
+    svg.transition()
+      .duration(750)
+      .call(zoom.transform, initialTransform);
+  });
+  
+  // Reset zoom button handler
+  document.getElementById("reset-zoom-btn").addEventListener("click", () => {
+    svg.transition()
+      .duration(750)
+      .call(zoom.transform, initialTransform);
+  });
+  
   drawMap(currentVariable, currentMetroFilter);
 }
 
