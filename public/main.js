@@ -344,8 +344,8 @@ function createLegend(colorScale, selectedVariable) {
 }
 // Init
 createMap();
-createBivariateLegend(colorScale,selectedVariable);
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
-const legend = createBivariateLegend(bivariateColors);
-document.getElementById("legend-container").appendChild(legend);
+  const legend = createBivariateLegend(bivariateColors);
+  document.getElementById("legend-container").appendChild(legend);
+})();
