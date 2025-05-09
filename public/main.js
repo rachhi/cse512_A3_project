@@ -97,14 +97,26 @@ async function createMap() {
       return val != null ? colorScale(val) : "#ccc";
     })
     .on("mouseover", function(event, d) {
-      const value = colorDataByFIPS.get(d.id);
+      const countyData = customData.find(row => +row.fips === +d.id);
+      d3.select(this)
+        .attr("stroke", "black")
+        .attr("stroke-width", 1.5);
+    
       tooltip
         .style("opacity", 1)
         .style("left", (event.pageX + 10) + "px")
         .style("top", (event.pageY - 30) + "px")
-        .html(`<strong>County ID: ${d.id}</strong><br>${selectedVariable}: ${value ?? "N/A"}`);
+        .html(`
+          <strong>${countyData.county_name}, ${countyData.state}</strong><br>
+          Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
+          % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
+          Obesity Rate: ${countyData.obesity_rate ?? "N/A"}%
+        `);
     })
     .on("mouseout", function() {
+      d3.select(this)
+        .attr("stroke", "#aaa")
+        .attr("stroke-width", 0.25);
       tooltip.style("opacity", 0);
     });
 
