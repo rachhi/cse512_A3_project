@@ -118,17 +118,16 @@ defs.append("pattern")
   const data = customData.find(row => +row.fips === +d.id);
   if (!data) return "#333";
 
-  const isMetro = data.metro === true;
-  const isFilteredOut = (
-    (metroFilter === "metro" && !isMetro) ||
-    (metroFilter === "rural" && isMetro)
-  );
+  const isFilteredOut =
+    (metroFilter === "metro" && data.metro !== true) ||
+    (metroFilter === "rural" && data.metro !== false);
 
   if (isFilteredOut) return "url(#filteredPattern)";
 
   const val = colorDataByFIPS.get(+d.id);
   return val != null ? colorScale(val) : "#ccc";
 })
+
 
     .on("mouseover", function (event, d) {
       const countyData = customData.find(row => +row.fips === +d.id);
@@ -141,13 +140,14 @@ defs.append("pattern")
       Obesity Prevalence: ${countyData?.pct_obese ?? "N/A"}%
     `;
 
-    const isMetro = countyData?.metro === true;
-    if (
-      (metroFilter === "metro" && !isMetro) ||
-      (metroFilter === "rural" && isMetro)
-    ) {
-      content += `<br><em>(Filtered out)</em>`;
-    }
+    const isFilteredOut =
+  (metroFilter === "metro" && countyData?.metro !== true) ||
+  (metroFilter === "rural" && countyData?.metro !== false);
+
+if (isFilteredOut) {
+  content += `<br><em>(Filtered out)</em>`;
+}
+
 
     tooltip
       .style("opacity", 1)
