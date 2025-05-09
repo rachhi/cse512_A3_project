@@ -61,7 +61,7 @@ async function createMap() {
 
   const legendGroup = svg.append("g")
     .attr("class", "legend")
-    .attr("transform", "translate(600, 80)");
+    .attr("transform", "translate(530, 100)");
 
   g = svg.append("g");
 
