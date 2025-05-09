@@ -18,10 +18,11 @@ async function loadData() {
       }
 
       if (key === "metro") {
-        if (value === "1") value = true;
-        else if (value === "0") value = false;
+        if (value === "yes") value = true;
+        else if (value === "no") value = false;
         else value = null;
       }
+      
 
       row[key] = value;
     }
