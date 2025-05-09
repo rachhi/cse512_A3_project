@@ -43,8 +43,8 @@ let svg, g, path, tooltip, countySelection;
 async function createMap() {
   customData = await loadData();
 
-  const width = 960;
-  const height = 600;
+  const width = 1060;
+  const height = 700;
 
   const us = await d3.json("https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json");
   const counties = topojson.feature(us, us.objects.counties);
