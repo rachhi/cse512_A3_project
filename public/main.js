@@ -108,7 +108,7 @@ async function drawMap(selectedVariable) {
           <strong>${countyData?.name ?? "Unknown"}, ${countyData?.state ?? ""}</strong><br>
           Median Income: $${countyData?.median_hh_income?.toLocaleString() ?? "N/A"}<br>
           % pop in Food Desert: ${countyData?.pct_pop_in_fooddesert ?? "N/A"}<br>
-          Obesity Prevalence: ${countyData?.obesity_rate ?? "N/A"}%
+          Obesity Prevalence: ${countyData?.pct_obese ?? "N/A"}%
         `);
     })
     .on("mouseout", function () {
