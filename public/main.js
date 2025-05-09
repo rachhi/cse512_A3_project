@@ -113,54 +113,6 @@ async function drawMap(selectedVariable, metroFilter = "both") {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25)
     .attr("fill", d => {
-<<<<<<< HEAD
-  const fips = d.id.toString().padStart(5, "0");
-  const data = customData.find(row => row.fips === fips);
-  if (!data) return "#333";
-
-  const isFilteredOut =
-    (metroFilter === "metro" && data.metro !== true) ||
-    (metroFilter === "rural" && data.metro !== false);
-
-  if (isFilteredOut) return "#999";
-
-  const val = colorDataByFIPS.get(+d.id);
-  return val != null ? colorScale(val) : "#ccc";
-})
-
-
-
-
-    .on("mouseover", function (event, d) {
-    const fips = d.id.toString().padStart(5, "0");
-    const countyData = customData.find(row => row.fips === fips);
-
-    let content = `
-      <strong>${countyData?.name ?? "Unknown"}, ${countyData?.state ?? ""}</strong><br>
-      Median Income: $${countyData?.median_hh_income?.toLocaleString() ?? "N/A"}<br>
-      % pop in Food Desert: ${countyData?.pct_pop_in_fooddesert ?? "N/A"}<br>
-      Obesity Prevalence: ${countyData?.pct_obese ?? "N/A"}%
-    `;
-
-    const isFilteredOut =
-  (metroFilter === "metro" && countyData?.metro !== true) ||
-  (metroFilter === "rural" && countyData?.metro !== false);
-
-if (isFilteredOut) {
-  content += `<br><em>(Filtered out)</em>`;
-}
-
-
-    tooltip
-      .style("opacity", 1)
-      .style("left", (event.pageX + 10) + "px")
-      .style("top", (event.pageY - 30) + "px")
-      .html(content);
-  })
-
-    .on("mouseout", function () {
-      d3.select(this).attr("stroke", "#aaa").attr("stroke-width", 0.25);
-=======
       const val = colorDataByFIPS.get(+d.id);
       return val != null ? colorScale(val) : "#ccc";
     })
@@ -185,7 +137,6 @@ if (isFilteredOut) {
       d3.select(this)
         .attr("stroke", "#aaa")
         .attr("stroke-width", 0.25);
->>>>>>> 30164fb (changed tooltip)
       tooltip.style("opacity", 0);
     });
 
