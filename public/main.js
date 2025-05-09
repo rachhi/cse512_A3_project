@@ -245,47 +245,59 @@ document.getElementById("metro-filter").addEventListener("change", (event) => {
 function createLegend(colorScale, selectedVariable) {
   const legendWidth = 240;
   const legendHeight = 10;
-  const legendGroup = svg.select(".legend");
 
+  // Clear previous legend
+  const container = d3.select("#map-legend");
+  container.selectAll("*").remove();
 
-  legendGroup.selectAll("*").remove();
+  const svg = container.append("svg")
+    .attr("width", legendWidth)
+    .attr("height", 40);
 
+  const defs = svg.append("defs");
+  const gradientId = "legend-gradient";
+
+  // Define gradient
+  const gradient = defs.append("linearGradient")
+    .attr("id", gradientId)
+    .attr("x1", "0%").attr("x2", "100%")
+    .attr("y1", "0%").attr("y2", "0%");
+
+  const colorRange = colorScale.range();
+  colorRange.forEach((color, i) => {
+    gradient.append("stop")
+      .attr("offset", `${(i / (colorRange.length - 1)) * 100}%`)
+      .attr("stop-color", color);
+  });
+
+  svg.append("rect")
+    .attr("x", 0)
+    .attr("y", 0)
+    .attr("width", legendWidth)
+    .attr("height", legendHeight)
+    .style("fill", `url(#${gradientId})`);
 
   const [min, max] = colorScale.domain();
   const xScale = d3.scaleLinear()
     .domain([min, max])
     .range([0, legendWidth]);
 
-  
-  const colorRange = colorScale.range();
-  const step = legendWidth / colorRange.length;
-
-  legendGroup.selectAll("rect")
-    .data(colorRange)
-    .join("rect")
-    .attr("x", (_, i) => i * step)
-    .attr("y", 0)
-    .attr("width", step)
-    .attr("height", legendHeight)
-    .attr("fill", d => d);
-
-
   const axis = d3.axisBottom(xScale)
-    .tickSize(6)
     .ticks(6)
+    .tickSize(6)
     .tickFormat(d3.format(".2s"));
 
-  legendGroup.append("g")
+  svg.append("g")
     .attr("transform", `translate(0, ${legendHeight})`)
     .call(axis);
 
-
-  legendGroup.append("text")
+  svg.append("text")
     .attr("x", 0)
-    .attr("y", -6)
-    .style("font-size", "10px")
+    .attr("y", legendHeight + 30)
+    .style("font-size", "12px")
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
+
 // Init
 createMap();
 
