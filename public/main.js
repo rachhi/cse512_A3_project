@@ -109,14 +109,15 @@ async function drawMap(selectedVariable, metroFilter = "both") {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25)
     .attr("fill", d => {
-  const data = customData.find(row => +row.fips === +d.id);
+  const fips = d.id.toString().padStart(5, "0");
+  const data = customData.find(row => row.fips === fips);
   if (!data) return "#333";
 
   const isFilteredOut =
     (metroFilter === "metro" && data.metro !== true) ||
     (metroFilter === "rural" && data.metro !== false);
 
-  if (isFilteredOut) return "#999"; // Solid gray for filtered-out counties
+  if (isFilteredOut) return "#999";
 
   const val = colorDataByFIPS.get(+d.id);
   return val != null ? colorScale(val) : "#ccc";
@@ -124,9 +125,10 @@ async function drawMap(selectedVariable, metroFilter = "both") {
 
 
 
+
     .on("mouseover", function (event, d) {
-      const countyData = customData.find(row => +row.fips === +d.id);
-      d3.select(this).attr("stroke", "black").attr("stroke-width", 1.5);
+    const fips = d.id.toString().padStart(5, "0");
+    const countyData = customData.find(row => row.fips === fips);
 
     let content = `
       <strong>${countyData?.name ?? "Unknown"}, ${countyData?.state ?? ""}</strong><br>
