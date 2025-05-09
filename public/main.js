@@ -21,10 +21,14 @@ async function loadData() {
       }
 
       if (key === "metro") {
-        // Convert 1 to true (metro), 0 to false (rural)
-        value = value === 1 || value === "1";
+        if (value === "1") {
+          value = true;
+        } else if (value === "0") {
+          value = false;
+        } else {
+          value = null;
+        }
       }
-
 
       row[key] = value;
     }
@@ -109,6 +113,7 @@ async function drawMap(selectedVariable, metroFilter = "both") {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25)
     .attr("fill", d => {
+<<<<<<< HEAD
   const fips = d.id.toString().padStart(5, "0");
   const data = customData.find(row => row.fips === fips);
   if (!data) return "#333";
@@ -155,6 +160,32 @@ if (isFilteredOut) {
 
     .on("mouseout", function () {
       d3.select(this).attr("stroke", "#aaa").attr("stroke-width", 0.25);
+=======
+      const val = colorDataByFIPS.get(+d.id);
+      return val != null ? colorScale(val) : "#ccc";
+    })
+    .on("mouseover", function(event, d) {
+      const countyData = customData.find(row => +row.fips === +d.id);
+      d3.select(this)
+        .attr("stroke", "black")
+        .attr("stroke-width", 1.5);
+    
+      tooltip
+        .style("opacity", 1)
+        .style("left", (event.pageX + 10) + "px")
+        .style("top", (event.pageY - 30) + "px")
+        .html(`
+          <strong>${countyData.name}, ${countyData.state}</strong><br>
+          Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
+          Ratio of Pop. in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
+          Obesity Prevalence: ${countyData.obesity_rate ?? "N/A"}%
+        `);
+    })
+    .on("mouseout", function() {
+      d3.select(this)
+        .attr("stroke", "#aaa")
+        .attr("stroke-width", 0.25);
+>>>>>>> 30164fb (changed tooltip)
       tooltip.style("opacity", 0);
     });
 
