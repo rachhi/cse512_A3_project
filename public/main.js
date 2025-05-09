@@ -61,7 +61,7 @@ async function createMap() {
 
   const legendGroup = svg.append("g")
     .attr("class", "legend")
-    .attr("transform", "translate(510, 40)");
+    .attr("transform", "translate(530, 80)");
 
   g = svg.append("g");
 
@@ -283,7 +283,7 @@ function createLegend(colorScale, selectedVariable) {
   legendGroup.append("text")
     .attr("x", 0)
     .attr("y", -6)
-    .style("font-size", "12px")
+    .style("font-size", "10px")
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 // Init
