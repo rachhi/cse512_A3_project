@@ -103,8 +103,6 @@ async function createMap() {
       g.attr("transform", event.transform);
     });
   
-  const initialTransform = d3.zoomIdentity;
-  
   // Apply zoom behavior
   svg.call(zoom);
   
@@ -115,12 +113,15 @@ async function createMap() {
       .call(zoom.transform, initialTransform);
   });
   
-  // Reset zoom button handler
-  document.getElementById("reset-zoom-btn").addEventListener("click", () => {
+  // Reset Zoom button logic
+const resetButton = document.getElementById("reset-zoom-btn");
+if (resetButton) {
+  resetButton.addEventListener("click", () => {
     svg.transition()
       .duration(750)
-      .call(zoom.transform, initialTransform);
+      .call(zoom.transform, d3.zoomIdentity);
   });
+}
   
   drawMap(currentVariable, currentMetroFilter);
 }

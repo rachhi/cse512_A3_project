@@ -55,9 +55,22 @@
   <option value="rural">Only Rural</option>
 </select>
 
-<button id="reset-zoom-btn" style="margin: 10px; padding: 6px 12px; font-size: 14px;">
+<button id="reset-zoom-btn" style="
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #ffffff;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  z-index: 1000;
+">
   Reset Zoom
 </button>
+
 
 <div id="map-legend"
      style="
@@ -72,7 +85,7 @@
      ">
 </div>
 
-<div id="map-container">
+<div id="map-container" style="position: relative;">
   <div id="map"></div>
 </div>
 
