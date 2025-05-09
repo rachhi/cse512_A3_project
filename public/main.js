@@ -26,11 +26,11 @@ async function loadData() {
     return row;
   });
 
-  // ✅ Move console.log here so it logs actual data
   console.log("Sample metro values:", customData.slice(0, 10).map(d => d.metro));
 
   return customData;
 }
+
 
 // Global variables
 let customData = [];
