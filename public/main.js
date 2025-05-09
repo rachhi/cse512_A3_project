@@ -61,7 +61,12 @@ async function createMap() {
     .attr("viewBox", [0, 0, width, height])
     .attr("style", "max-width: 100%; height: auto;");
 
+    const legendGroup = svg.append("g")
+    .attr("class", "legend")
+    .attr("transform", "translate(510, 40)"); 
+
   g = svg.append("g");
+
 
   tooltip = d3.select("body").append("div")
     .attr("class", "tooltip")
@@ -174,5 +179,49 @@ document.getElementById("metro-filter").addEventListener("change", (event) => {
   drawMap(currentVariable, currentMetroFilter);
 });
 
+function makeLegend(colorScale, selectedVariable) {
+  const legendWidth = 240;
+  const legendHeight = 10;
+  const legendGroup = svg.select(".legend");
+
+
+  legendGroup.selectAll("*").remove();
+
+
+  const [min, max] = colorScale.domain();
+  const xScale = d3.scaleLinear()
+    .domain([min, max])
+    .range([0, legendWidth]);
+
+  
+  const colorRange = colorScale.range();
+  const step = legendWidth / colorRange.length;
+
+  legendGroup.selectAll("rect")
+    .data(colorRange)
+    .join("rect")
+    .attr("x", (_, i) => i * step)
+    .attr("y", 0)
+    .attr("width", step)
+    .attr("height", legendHeight)
+    .attr("fill", d => d);
+
+
+  const axis = d3.axisBottom(xScale)
+    .tickSize(6)
+    .ticks(6)
+    .tickFormat(d3.format(".2s"));
+
+  legendGroup.append("g")
+    .attr("transform", `translate(0, ${legendHeight})`)
+    .call(axis);
+
+
+  legendGroup.append("text")
+    .attr("x", 0)
+    .attr("y", -6)
+    .style("font-size", "12px")
+    .text(selectedVariable.replace(/_/g, " ").toUpperCase());
+}
 // Init
 createMap();
