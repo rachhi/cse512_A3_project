@@ -102,6 +102,127 @@ async function createMap() {
   drawMap(currentVariable, currentMetroFilter);
 }
 
+const bivariateColors = [
+  "#f2e5f7", "#e3b9f4", "#d18de8",  // Low Y 
+  "#f2cfe6", "#dc99d3", "#c66bc1",  // Mid Y
+  "#f4a7ba", "#e85da0", "#d31c7d"   // High Y
+];
+
+const bivariateLabels = [
+  "Low/Low", "Med/Low", "High/Low",
+  "Low/Med", "Med/Med", "High/Med",
+  "Low/High", "Med/High", "High/High"
+];
+
+async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
+  const width = 600, height = 400;
+  const us = await d3.json("https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json");
+  const counties = topojson.feature(us, us.objects.counties);
+  const states = topojson.feature(us, us.objects.states);
+
+  const svg = d3.select(`#${containerId}`)
+    .append("svg")
+    .attr("width", width)
+    .attr("height", height)
+    .attr("viewBox", [0, 0, width, height])
+    .attr("style", "max-width: 100%; height: auto;");
+
+  const projection = d3.geoAlbersUsa().fitSize([width, height], states);
+  const path = d3.geoPath().projection(projection);
+
+  const validData = customData.filter(d => d[varX] != null && d[varY] != null);
+  const xQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varX])).range([0, 1, 2]);
+  const yQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varY])).range([0, 1, 2]);
+
+  const valueMap = new Map();
+  for (const d of validData) {
+    const x = xQuantile(+d[varX]);
+    const y = yQuantile(+d[varY]);
+    valueMap.set(+d.fips, { x, y });
+  }
+
+  const colorFor = (d) => {
+    const value = valueMap.get(+d.id);
+    if (!value) return "#ccc";
+    return bivariateColors[value.y * 3 + value.x];
+  };
+
+  svg.append("g")
+    .selectAll("path")
+    .data(counties.features)
+    .join("path")
+    .attr("fill", colorFor)
+    .attr("d", path)
+    .attr("stroke", "#aaa")
+    .attr("stroke-width", 0.25);
+
+  svg.append("g")
+    .selectAll("path")
+    .data(states.features)
+    .join("path")
+    .attr("fill", "none")
+    .attr("stroke", "black")
+    .attr("stroke-width", 1)
+    .attr("d", path);
+}
+
+function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 15) {
+  const legend = d3.create("svg")
+    .attr("width", size * 3 + 60)
+    .attr("height", size * 3 + 50)
+    .attr("style", "font-size: 12px; font-family: sans-serif");
+
+  // Draw grid
+  for (let y = 0; y < 3; y++) {
+    for (let x = 0; x < 3; x++) {
+      legend.append("rect")
+        .attr("x", x * size)
+        .attr("y", (2 - y) * size)
+        .attr("width", size)
+        .attr("height", size)
+        .attr("fill", colors[y * 3 + x])
+        .attr("stroke", "#333")
+        .attr("stroke-width", 0.5);
+    }
+  }
+
+  // Axis labels
+  legend.append("text")
+    .attr("x", size * 1.5)
+    .attr("y", size * 3 + 20)
+    .attr("text-anchor", "middle")
+    .text("↑ Pct County in Food Desert →");
+
+  legend.append("text")
+    .attr("x", size * 3 + 10)
+    .attr("y", size * 1.5)
+    .attr("text-anchor", "start")
+    .attr("dominant-baseline", "middle")
+    .attr("transform", `rotate(-90, ${size * 3 + 10}, ${size * 1.5})`)
+    .text("Title 1 Funding Per Child →");
+
+  // X-axis scale text
+  labels.forEach((label, i) => {
+    legend.append("text")
+      .attr("x", i * size + size / 2)
+      .attr("y", size * 3 + 10)
+      .attr("text-anchor", "middle")
+      .text(label);
+  });
+
+  // Y-axis scale text
+  labels.slice().reverse().forEach((label, i) => {
+    legend.append("text")
+      .attr("x", -5)
+      .attr("y", i * size + size / 2)
+      .attr("text-anchor", "end")
+      .attr("dominant-baseline", "middle")
+      .text(label);
+  });
+
+  return legend.node();
+}
+
 // Draw or update map fill with transitions
 function drawMap(selectedVariable, metroFilter = "both") {
   colorDataByFIPS.clear();
@@ -154,6 +275,7 @@ function handleMouseOver(event, d) {
     `);
 }
 
+
 function handleMouseOut() {
   d3.select(this)
     .attr("stroke", "#aaa")
@@ -174,3 +296,7 @@ document.getElementById("metro-filter").addEventListener("change", (event) => {
 
 // Init
 createMap();
+drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
+
+const legend = createBivariateLegend(bivariateColors);
+document.getElementById("legend-container").appendChild(legend);
