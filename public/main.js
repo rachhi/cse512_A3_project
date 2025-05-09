@@ -201,6 +201,7 @@ function drawMap(selectedVariable, metroFilter = "both") {
       const val = colorDataByFIPS.get(fips);
       return val != null ? colorScale(val) : "#ccc";
     });
+  createLegend(colorScale,selectedVariable);
 }
 
 // Tooltip handlers
@@ -287,7 +288,7 @@ function createLegend(colorScale, selectedVariable) {
 }
 // Init
 createMap();
-createLegend(colorScale,selectedVariable);
+
 
 const legend = createBivariateLegend(bivariateColors);
 document.getElementById("legend-container").appendChild(legend);
