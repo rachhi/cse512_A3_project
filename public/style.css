@@ -33,3 +33,19 @@ h1 {
 a {
   text-decoration: none;
 }
+#map,
+#bivariate-map {
+  width: 80%;
+  max-width: 900px;
+  margin: 2em auto;
+  display: block;
+}
+
+#bivariate-legend {
+  text-align: center;
+  margin: 1em auto;
+}
+select {
+  margin: 1em 0;
+}
+
