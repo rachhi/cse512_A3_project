@@ -28,6 +28,8 @@ async function loadData() {
   return customData;
 }
 
+let currentMetroFilter = "both"; // 'both', 'metro', or 'rural'
+
 const colorVariables = [
   { value: "median_hh_income", label: "Median Household Income" },
   { value: "pct_pop_in_fooddesert", label: "% in Food Desert" },
@@ -41,10 +43,10 @@ let countySelection;
 
 async function createMap() {
   customData = await loadData();
-  drawMap("median_hh_income"); // default variable
+  drawMap("median_hh_income", currentMetroFilter);
 }
 
-async function drawMap(selectedVariable) {
+async function drawMap(selectedVariable, metroFilter = "both") {
   const width = 960;
   const height = 600;
 
@@ -74,6 +76,19 @@ async function drawMap(selectedVariable) {
     .attr("height", height)
     .attr("viewBox", [0, 0, width, height])
     .attr("style", "max-width: 100%; height: auto;");
+  
+  // Add SVG defs for hatch pattern
+const defs = svg.append("defs");
+
+defs.append("pattern")
+  .attr("id", "filteredPattern")
+  .attr("patternUnits", "userSpaceOnUse")
+  .attr("width", 6)
+  .attr("height", 6)
+  .append("path")
+  .attr("d", "M0,0 l6,6 M6,0 l-6,6")
+  .attr("stroke", "#999")
+  .attr("stroke-width", 1);
 
   const g = svg.append("g");
 
@@ -100,24 +115,47 @@ async function drawMap(selectedVariable) {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25)
     .attr("fill", d => {
-      const val = colorDataByFIPS.get(+d.id);
-      return val != null ? colorScale(val) : "#ccc";
-    })
+  const data = customData.find(row => +row.fips === +d.id);
+  if (!data) return "#333";
+
+  const isMetro = data.metro === true;
+  const isFilteredOut = (
+    (metroFilter === "metro" && !isMetro) ||
+    (metroFilter === "rural" && isMetro)
+  );
+
+  if (isFilteredOut) return "url(#filteredPattern)";
+
+  const val = colorDataByFIPS.get(+d.id);
+  return val != null ? colorScale(val) : "#ccc";
+})
+
     .on("mouseover", function (event, d) {
       const countyData = customData.find(row => +row.fips === +d.id);
       d3.select(this).attr("stroke", "black").attr("stroke-width", 1.5);
 
-      tooltip
-        .style("opacity", 1)
-        .style("left", (event.pageX + 10) + "px")
-        .style("top", (event.pageY - 30) + "px")
-        .html(`
-          <strong>${countyData?.name ?? "Unknown"}, ${countyData?.state ?? ""}</strong><br>
-          Median Income: $${countyData?.median_hh_income?.toLocaleString() ?? "N/A"}<br>
-          % pop in Food Desert: ${countyData?.pct_pop_in_fooddesert ?? "N/A"}<br>
-          Obesity Prevalence: ${countyData?.pct_obese ?? "N/A"}%
-        `);
-    })
+    let content = `
+      <strong>${countyData?.name ?? "Unknown"}, ${countyData?.state ?? ""}</strong><br>
+      Median Income: $${countyData?.median_hh_income?.toLocaleString() ?? "N/A"}<br>
+      % pop in Food Desert: ${countyData?.pct_pop_in_fooddesert ?? "N/A"}<br>
+      Obesity Prevalence: ${countyData?.pct_obese ?? "N/A"}%
+    `;
+
+    const isMetro = countyData?.metro === true;
+    if (
+      (metroFilter === "metro" && !isMetro) ||
+      (metroFilter === "rural" && isMetro)
+    ) {
+      content += `<br><em>(Filtered out)</em>`;
+    }
+
+    tooltip
+      .style("opacity", 1)
+      .style("left", (event.pageX + 10) + "px")
+      .style("top", (event.pageY - 30) + "px")
+      .html(content);
+  })
+
     .on("mouseout", function () {
       d3.select(this).attr("stroke", "#aaa").attr("stroke-width", 0.25);
       tooltip.style("opacity", 0);
@@ -142,12 +180,22 @@ async function drawMap(selectedVariable) {
   svg.call(zoom);
 }
 
-
 // Call createMap when the page loads
 createMap();
 
-document.getElementById("variable-select").addEventListener("change", (event) => {
-  const selectedVariable = event.target.value;
-  drawMap(selectedVariable);
+const variableSelect = document.getElementById("variable-select");
+const metroSelect = document.getElementById("metro-filter");
+
+let currentVariable = variableSelect.value;
+
+variableSelect.addEventListener("change", (event) => {
+  currentVariable = event.target.value;
+  drawMap(currentVariable, currentMetroFilter);
 });
+
+metroSelect.addEventListener("change", (event) => {
+  currentMetroFilter = event.target.value;
+  drawMap(currentVariable, currentMetroFilter);
+});
+
 
