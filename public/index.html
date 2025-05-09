@@ -39,6 +39,13 @@
     The interactive map below depicts relative income and percentage of people living in a food desert for each county. Hover over any county of interest to see specific health-related data. 
     <!-- Add this where you want the map to appear -->
   </p>
+  <label for="variable-select">Color by:</label>
+  <select id="variable-select">
+    <option value="median_hh_income">Median Household Income</option>
+    <option value="pct_pop_in_fooddesert">% in Food Desert</option>
+    <option value="obesity_rate">Obesity Rate</option>
+  </select>
+
   <div id="map"></div>
   <footer>
     <p>
