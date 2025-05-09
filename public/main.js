@@ -343,10 +343,9 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 // Init
-(async function init() {
-  await createMap(); // wait for customData to load
-  drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
+createMap();
+createBivariateLegend(colorScale,selectedVariable);
+drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
-  const legend = createBivariateLegend(bivariateColors);
-  document.getElementById("legend-container").appendChild(legend);
-})();
+const legend = createBivariateLegend(bivariateColors);
+document.getElementById("legend-container").appendChild(legend);
