@@ -22,6 +22,7 @@ async function loadData() {
         else if (value === "no") value = false;
         else value = null;
       }
+      console.log("Sample metro values:", customData.slice(0, 10).map(d => d.metro));
       
 
       row[key] = value;
