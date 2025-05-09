@@ -7,13 +7,11 @@
   <!-- Uncomment if you want your page to NOT be indexed by search engines: -->
   <!-- <meta name="robots" content="none"> -->
   <link rel="stylesheet" href="style.css" />
-  <!-- Feel free to change the title below -->
   <title>Starter repository</title>
 
   <!-- Uncomment if using d3: -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-
 
   <!-- Uncomment if using Vega-Lite -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
@@ -21,25 +19,21 @@
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script> -->
 </head>
 
-<!------------------------------------------------------------>
-<!-- You are free to modify this template however you want! -->
-<!------------------------------------------------------------>
-
 <body>
   <header>
     <h1><a href=".">Food Stability and Overall Health: How income and food access affect health across the US</a></h1>
-
     <p>
       <strong>Team Members</strong>: Rohit Kamath, Raveena Chhibber, and Anna Hale
     </p>
   </header>
-  <p>Food instability is a widespread problem throughout the US and the rest of the world. The USDA defines a food desert to be an area where at least one-third
+
+  <p>
+    Food instability is a widespread problem throughout the US and the rest of the world. The USDA defines a food desert to be an area where at least one-third
     of the population is more than one mile or 20 miles away from the nearest food store, for urban and rural areas, respectively. The known presence of food deserts across the US, along
     with wealth variation, leads to the analysis of how average income and proximity to a food desert impacts overall health throughout the US. 
     The interactive map below depicts relative income and percentage of people living in a food desert for each county. Hover over any county of interest to see specific health-related data. 
-    this is a check to see if the page is updating correctly at 10AM
-    <!-- Add this where you want the map to appear -->
   </p>
+
   <label for="variable-select">Color by:</label>
   <select id="variable-select">
     <option value="median_hh_income">Median Household Income</option>
@@ -49,68 +43,64 @@
   </select>
 
   <label for="metro-filter">Show counties:</label>
-<select id="metro-filter">
-  <option value="both">All</option>
-  <option value="metro">Only Metropolitan</option>
-  <option value="rural">Only Rural</option>
-</select>
+  <select id="metro-filter">
+    <option value="both">All</option>
+    <option value="metro">Only Metropolitan</option>
+    <option value="rural">Only Rural</option>
+  </select>
 
-<button id="reset-zoom-btn" style="
-  position: absolute;
-  top: 20px;
-  right: -100px; 
-  background-color: #ffffff;
-  color: #333;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 8px 12px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  cursor: pointer;
-  z-index: 9999;
-">
-  Reset Zoom
-</button>
+  <div style="display: flex; align-items: start; margin-top: 12px;">
+    <div id="map-container" style="position: relative;">
+      <div id="map"></div>
+    </div>
 
+    <button id="reset-zoom-btn" style="
+      margin-left: 12px;
+      background-color: #ffffff;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      cursor: pointer;
+      z-index: 9999;
+      height: fit-content;
+    ">
+      Reset Zoom
+    </button>
+  </div>
 
+  <div id="map-legend"
+       style="
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         padding: 6px 12px;
+         border: 1px solid #ccc;
+         border-radius: 6px;
+         box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+         font-size: 13px;
+         margin: 12px auto;
+         max-width: fit-content;
+         background: white;
+       ">
+  </div>
 
-<div id="map-legend"
-     style="
-       display: flex;
-       justify-content: center;
-       align-items: center;
-       padding: 6px 12px;
-       border: 1px solid #ccc;
-       border-radius: 6px;
-       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-       font-size: 13px;
-       margin: 12px auto;
-       max-width: fit-content;
-       background: white;
-     ">
-</div>
-
-
-<div id="map-container" style="position: relative;">
-  <div id="map"></div>
-</div>
-
-<p>In our preliminary analysis, we found that areas with higher rural populations in food deserts receive comparatively less school funding per child under the poverty line. 
-  
+  <p>
+    In our preliminary analysis, we found that areas with higher rural populations in food deserts receive comparatively less school funding per child under the poverty line. 
   </p>
-<h2 style="font-size: 1.2em; margin-top: 1.5em; margin-bottom: 0.5em;">
-  Secondary Map for Validation:
-</h2>
+
+  <h2 style="font-size: 1.2em; margin-top: 1.5em; margin-bottom: 0.5em;">
+    Secondary Map for Validation:
+  </h2>
   <div id="bivariate-map"></div>
   <div id="bivariate-legend"></div>
 
   <footer>
     <p>
-      <a href="https://gitlab.cs.washington.edu/cse512/25sp/a3/health-outcomes-related-to-food-security-and-government-assistance-across-us-counties">Repository</a>
-      <br>
-      <a href="https://courses.cs.washington.edu/courses/cse512/25sp/">CSE 512 Data Visualization</a>
-      <br>
-      <a href="https://www.washington.edu">University of Washington</a>
-      <br>
+      <a href="https://gitlab.cs.washington.edu/cse512/25sp/a3/health-outcomes-related-to-food-security-and-government-assistance-across-us-counties">Repository</a><br>
+      <a href="https://courses.cs.washington.edu/courses/cse512/25sp/">CSE 512 Data Visualization</a><br>
+      <a href="https://www.washington.edu">University of Washington</a><br>
       <a href="AS3_Writeup.txt">AS3 Write-Up</a>
     </p>
   </footer>
