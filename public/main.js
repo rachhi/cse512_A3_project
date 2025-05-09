@@ -170,63 +170,6 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("d", path);
 }
 
-function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 15) {
-  const legend = d3.create("svg")
-    .attr("width", size * 3 + 60)
-    .attr("height", size * 3 + 50)
-    .attr("style", "font-size: 12px; font-family: sans-serif");
-
-  // Draw grid
-  for (let y = 0; y < 3; y++) {
-    for (let x = 0; x < 3; x++) {
-      legend.append("rect")
-        .attr("x", x * size)
-        .attr("y", (2 - y) * size)
-        .attr("width", size)
-        .attr("height", size)
-        .attr("fill", colors[y * 3 + x])
-        .attr("stroke", "#333")
-        .attr("stroke-width", 0.5);
-    }
-  }
-
-  // Axis labels
-  legend.append("text")
-    .attr("x", size * 1.5)
-    .attr("y", size * 3 + 20)
-    .attr("text-anchor", "middle")
-    .text("↑ Pct County in Food Desert →");
-
-  legend.append("text")
-    .attr("x", size * 3 + 10)
-    .attr("y", size * 1.5)
-    .attr("text-anchor", "start")
-    .attr("dominant-baseline", "middle")
-    .attr("transform", `rotate(-90, ${size * 3 + 10}, ${size * 1.5})`)
-    .text("Title 1 Funding Per Child →");
-
-  // X-axis scale text
-  labels.forEach((label, i) => {
-    legend.append("text")
-      .attr("x", i * size + size / 2)
-      .attr("y", size * 3 + 10)
-      .attr("text-anchor", "middle")
-      .text(label);
-  });
-
-  // Y-axis scale text
-  labels.slice().reverse().forEach((label, i) => {
-    legend.append("text")
-      .attr("x", -5)
-      .attr("y", i * size + size / 2)
-      .attr("text-anchor", "end")
-      .attr("dominant-baseline", "middle")
-      .text(label);
-  });
-
-  return legend.node();
-}
-
 // Draw or update map fill with transitions
 function drawMap(selectedVariable, metroFilter = "both") {
   colorDataByFIPS.clear();
@@ -344,8 +287,6 @@ function createLegend(colorScale, selectedVariable) {
 }
 // Init
 createMap();
-createBivariateLegend(colorScale,selectedVariable);
-drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
 const legend = createBivariateLegend(bivariateColors);
 document.getElementById("legend-container").appendChild(legend);
