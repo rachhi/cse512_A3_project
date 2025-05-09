@@ -4,58 +4,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Uncomment if you want your page to NOT be indexed by search engines: -->
-  <!-- <meta name="robots" content="none"> -->
   <link rel="stylesheet" href="style.css" />
   <title>Starter repository</title>
 
-  <!-- Uncomment if using d3: -->
+  <!-- d3 and topojson -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-
-  <!-- Uncomment if using Vega-Lite -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script> -->
 </head>
 
 <body>
   <header>
     <h1><a href=".">Food Stability and Overall Health: How income and food access affect health across the US</a></h1>
-    <p>
-      <strong>Team Members</strong>: Rohit Kamath, Raveena Chhibber, and Anna Hale
-    </p>
+    <p><strong>Team Members</strong>: Rohit Kamath, Raveena Chhibber, and Anna Hale</p>
   </header>
 
   <p>
-    Food instability is a widespread problem throughout the US and the rest of the world. The USDA defines a food desert to be an area where at least one-third
-    of the population is more than one mile or 20 miles away from the nearest food store, for urban and rural areas, respectively. The known presence of food deserts across the US, along
-    with wealth variation, leads to the analysis of how average income and proximity to a food desert impacts overall health throughout the US. 
-    The interactive map below depicts relative income and percentage of people living in a food desert for each county. Hover over any county of interest to see specific health-related data. 
+    Food instability is a widespread problem throughout the US and the rest of the world. The USDA defines a food desert to be an area where at least one-third of the population is more than one mile or 20 miles away from the nearest food store, for urban and rural areas, respectively. The known presence of food deserts across the US, along with wealth variation, leads to the analysis of how average income and proximity to a food desert impacts overall health throughout the US. 
+    The interactive map below depicts relative income and percentage of people living in a food desert for each county. Hover over any county of interest to see specific health-related data.
   </p>
 
-  <label for="variable-select">Color by:</label>
-  <select id="variable-select">
-    <option value="median_hh_income">Median Household Income</option>
-    <option value="pct_pop_in_fooddesert">% in Food Desert</option>
-    <option value="pct_obese">Obesity Prevalence</option>
-    <option value="funds_per_child">Title 1 Funding per Child</option>
-  </select>
+  <!-- Dropdowns -->
+  <div style="margin-bottom: 12px;">
+    <label for="variable-select">Color by:</label>
+    <select id="variable-select">
+      <option value="median_hh_income">Median Household Income</option>
+      <option value="pct_pop_in_fooddesert">% in Food Desert</option>
+      <option value="pct_obese">Obesity Prevalence</option>
+      <option value="funds_per_child">Title 1 Funding per Child</option>
+    </select>
 
-  <label for="metro-filter">Show counties:</label>
-  <select id="metro-filter">
-    <option value="both">All</option>
-    <option value="metro">Only Metropolitan</option>
-    <option value="rural">Only Rural</option>
-  </select>
+    <label for="metro-filter" style="margin-left: 12px;">Show counties:</label>
+    <select id="metro-filter">
+      <option value="both">All</option>
+      <option value="metro">Only Metropolitan</option>
+      <option value="rural">Only Rural</option>
+    </select>
+  </div>
 
-  <div style="display: flex; align-items: start; margin-top: 12px;">
-    <div id="map-container" style="position: relative;">
-      <div id="map"></div>
-    </div>
-
+  <!-- Reset Zoom Button -->
+  <div style="margin-bottom: 20px;">
     <button id="reset-zoom-btn" style="
-      margin-left: 12px;
       background-color: #ffffff;
       color: #333;
       border: 1px solid #ccc;
@@ -63,13 +51,12 @@
       padding: 8px 12px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
       cursor: pointer;
-      z-index: 9999;
-      height: fit-content;
     ">
       Reset Zoom
     </button>
   </div>
 
+  <!-- Legend above the map -->
   <div id="map-legend"
        style="
          display: flex;
@@ -86,6 +73,11 @@
        ">
   </div>
 
+  <!-- Centered Map -->
+  <div id="map-container" style="display: flex; justify-content: center;">
+    <div id="map"></div>
+  </div>
+
   <p>
     In our preliminary analysis, we found that areas with higher rural populations in food deserts receive comparatively less school funding per child under the poverty line. 
   </p>
@@ -93,6 +85,7 @@
   <h2 style="font-size: 1.2em; margin-top: 1.5em; margin-bottom: 0.5em;">
     Secondary Map for Validation:
   </h2>
+
   <div id="bivariate-map"></div>
   <div id="bivariate-legend"></div>
 
