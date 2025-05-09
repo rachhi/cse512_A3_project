@@ -107,10 +107,10 @@ async function createMap() {
         .style("left", (event.pageX + 10) + "px")
         .style("top", (event.pageY - 30) + "px")
         .html(`
-          <strong>${countyData.county_name}, ${countyData.state}</strong><br>
-          Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
-          % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
-          Obesity Rate: ${countyData.obesity_rate ?? "N/A"}%
+          <strong>${countyData.name}, ${countyData.state}</strong><br>
+          Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
+          % pop in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
+          Obesity Prevalence: ${countyData.obesity_rate ?? "N/A"}%
         `);
     })
     .on("mouseout", function() {
