@@ -21,8 +21,10 @@ async function loadData() {
       }
 
       if (key === "metro") {
-        value = value === true || value === "true" || value === 1 || value === "1";
+        // Convert 1 to true (metro), 0 to false (rural)
+        value = value === 1 || value === "1";
       }
+
 
       row[key] = value;
     }
