@@ -344,6 +344,7 @@ function createLegend(colorScale, selectedVariable) {
 }
 // Init
 createMap();
+createLegend(colorScale,selectedVariable);
 createBivariateLegend(colorScale,selectedVariable);
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
