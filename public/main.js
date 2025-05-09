@@ -263,7 +263,7 @@ document.getElementById("metro-filter").addEventListener("change", (event) => {
 });
 // Create main legend
 function createLegend(colorScale, selectedVariable) {
-  const legendWidth = 240;
+  const legendWidth = 280;
   const legendHeight = 10;
 
   // Clear previous legend
@@ -290,17 +290,19 @@ function createLegend(colorScale, selectedVariable) {
       .attr("stop-color", color);
   });
 
+  const rectPadding = 10;
+
   svg.append("rect")
-    .attr("x", 0)
+    .attr("x", rectPadding)
+    .attr("width", legendWidth - 2 * rectPadding)
     .attr("y", 0)
-    .attr("width", legendWidth)
     .attr("height", legendHeight)
     .style("fill", `url(#${gradientId})`);
 
   const [min, max] = colorScale.domain();
   const xScale = d3.scaleLinear()
     .domain([min, max])
-    .range([0, legendWidth]);
+    .range([rectPadding, legendWidth - rectPadding]);
 
   const axis = d3.axisBottom(xScale)
     .ticks(6)
@@ -308,7 +310,7 @@ function createLegend(colorScale, selectedVariable) {
     .tickFormat(d3.format(".2s"));
 
   svg.append("g")
-    .attr("transform", `translate(0, ${legendHeight})`)
+    .attr("transform", `translate(${rectPadding}, ${legendHeight})`)
     .call(axis);
 
   svg.append("text")
