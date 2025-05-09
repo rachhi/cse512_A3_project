@@ -1,6 +1,4 @@
 // Load and preprocess data
-// this is a fake change 
-
 async function loadData() {
   const response = await fetch("all_data_health_social_outcomes.json");
   const raw = await response.json();
@@ -22,13 +20,14 @@ async function loadData() {
         else if (value === "no") value = false;
         else value = null;
       }
-      console.log("Sample metro values:", customData.slice(0, 10).map(d => d.metro));
-      
 
       row[key] = value;
     }
     return row;
   });
+
+  // ✅ Move console.log here so it logs actual data
+  console.log("Sample metro values:", customData.slice(0, 10).map(d => d.metro));
 
   return customData;
 }
@@ -122,8 +121,8 @@ function drawMap(selectedVariable, metroFilter = "both") {
 
   countySelection.transition().duration(1000)
     .attr("fill", d => {
-      const fips = +d.id;
-      const data = customData.find(row => +row.fips === fips);
+      const fips = d.id.toString().padStart(5, "0"); // ✅ ensure fips is string
+      const data = customData.find(row => row.fips === fips);
       if (!data) return "#333";
 
       const isFilteredOut =
@@ -132,14 +131,15 @@ function drawMap(selectedVariable, metroFilter = "both") {
 
       if (isFilteredOut) return "#999";
 
-      const val = colorDataByFIPS.get(fips);
+      const val = colorDataByFIPS.get(+fips);
       return val != null ? colorScale(val) : "#ccc";
     });
 }
 
 // Tooltip handlers
 function handleMouseOver(event, d) {
-  const countyData = customData.find(row => +row.fips === +d.id);
+  const fips = d.id.toString().padStart(5, "0");
+  const countyData = customData.find(row => row.fips === fips);
   d3.select(this)
     .attr("stroke", "black")
     .attr("stroke-width", 1.5);
