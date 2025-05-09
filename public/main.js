@@ -21,16 +21,14 @@ async function loadData() {
       }
 
       if (key === "metro") {
-  if (value === 1 || value === "1") {
-    value = true;
-  } else if (value === 0 || value === "0") {
-    value = false;
-  } else {
-    value = null; // Explicitly mark undefined or unexpected values
-  }
-}
-
-
+        if (value === "1") {
+          value = true;
+        } else if (value === "0") {
+          value = false;
+        } else {
+          value = null;
+        }
+      }
 
       row[key] = value;
     }
