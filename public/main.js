@@ -1,4 +1,6 @@
 // Load and preprocess data
+// this is a fake change 
+
 async function loadData() {
   const response = await fetch("all_data_health_social_outcomes.json");
   const raw = await response.json();
@@ -26,11 +28,8 @@ async function loadData() {
     return row;
   });
 
-  console.log("Sample metro values:", customData.slice(0, 10).map(d => d.metro));
-
   return customData;
 }
-
 
 // Global variables
 let customData = [];
@@ -60,12 +59,7 @@ async function createMap() {
     .attr("viewBox", [0, 0, width, height])
     .attr("style", "max-width: 100%; height: auto;");
 
-    const legendGroup = svg.append("g")
-    .attr("class", "legend")
-    .attr("transform", "translate(510, 40)"); 
-
   g = svg.append("g");
-
 
   tooltip = d3.select("body").append("div")
     .attr("class", "tooltip")
@@ -126,8 +120,8 @@ function drawMap(selectedVariable, metroFilter = "both") {
 
   countySelection.transition().duration(1000)
     .attr("fill", d => {
-      const fips = d.id.toString().padStart(5, "0"); // ✅ ensure fips is string
-      const data = customData.find(row => row.fips === fips);
+      const fips = +d.id;
+      const data = customData.find(row => +row.fips === fips);
       if (!data) return "#333";
 
       const isFilteredOut =
@@ -136,15 +130,14 @@ function drawMap(selectedVariable, metroFilter = "both") {
 
       if (isFilteredOut) return "#999";
 
-      const val = colorDataByFIPS.get(+fips);
+      const val = colorDataByFIPS.get(fips);
       return val != null ? colorScale(val) : "#ccc";
     });
 }
 
 // Tooltip handlers
 function handleMouseOver(event, d) {
-  const fips = d.id.toString().padStart(5, "0");
-  const countyData = customData.find(row => row.fips === fips);
+  const countyData = customData.find(row => +row.fips === +d.id);
   d3.select(this)
     .attr("stroke", "black")
     .attr("stroke-width", 1.5);
@@ -179,49 +172,5 @@ document.getElementById("metro-filter").addEventListener("change", (event) => {
   drawMap(currentVariable, currentMetroFilter);
 });
 
-function makeLegend(colorScale, selectedVariable) {
-  const legendWidth = 240;
-  const legendHeight = 10;
-  const legendGroup = svg.select(".legend");
-
-
-  legendGroup.selectAll("*").remove();
-
-
-  const [min, max] = colorScale.domain();
-  const xScale = d3.scaleLinear()
-    .domain([min, max])
-    .range([0, legendWidth]);
-
-  
-  const colorRange = colorScale.range();
-  const step = legendWidth / colorRange.length;
-
-  legendGroup.selectAll("rect")
-    .data(colorRange)
-    .join("rect")
-    .attr("x", (_, i) => i * step)
-    .attr("y", 0)
-    .attr("width", step)
-    .attr("height", legendHeight)
-    .attr("fill", d => d);
-
-
-  const axis = d3.axisBottom(xScale)
-    .tickSize(6)
-    .ticks(6)
-    .tickFormat(d3.format(".2s"));
-
-  legendGroup.append("g")
-    .attr("transform", `translate(0, ${legendHeight})`)
-    .call(axis);
-
-
-  legendGroup.append("text")
-    .attr("x", 0)
-    .attr("y", -6)
-    .style("font-size", "12px")
-    .text(selectedVariable.replace(/_/g, " ").toUpperCase());
-}
 // Init
 createMap();
