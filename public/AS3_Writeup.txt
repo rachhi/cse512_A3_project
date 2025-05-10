@@ -16,13 +16,13 @@ correlate directly to more funding in schools or lower obesity rates meaning res
 needed to improve their health. These results were best conveyed by the interactive aspects of our visualizations.
 
 The design involves a base plot of the US, broken into individual counties. Users can choose which main variable they would like to 
-look at, which average income, percentage of population in a food desert, obesity prevalence, and Title 1 funding per child, 
+look at, including average income, percentage of population in a food desert, obesity prevalence, and Title 1 funding per child, 
 by selecting from a dropdown bar as the primary interaction. They can also filter by rural or urban areas with animations occuring 
 between each selection. Viewers can zoom in or out on the map to identify individual counties, and they can hover over an area to get 
 information on other factors, such as obesity rates, title I school funding, and county identifiers via tooltips. A button is also 
 given as an option to reset the orientation of the map, since viewers can pan and drag the map around the site. These secondary 
 interactions help evaluate the given data further. General visual encodings involve a color scale to depict density, i.e dark purple 
-corresponds to close proximity to food stores and high average income and vice versa for light purple. The scaling is explained by a 
+corresponds to close proximity to food stores and high average income and vice versa for light purple. The scaling is explained by the 
 corresponding legend, and written prompts are given to help the viewers better understand the intended layout. It is important to note 
 that there was some deliberation on which interactive designs to implement. Other choices included showing a separate scatter plot in a 
 tooltip that plotted income against obesity rates and creating a button option as an interaction instead of dropdown. The scatterplots 
@@ -30,8 +30,9 @@ were deemed as possibly overwhelming the visualization, so it was not implemente
 so we opted for a dropdown menu instead.
 
 Once an outline for the visualization was created, we were able to begin working. The base plot and various data sets were expanded 
-on from one group member's previous work,which is explained further below. The data was cleaned and consolidated into a single JSON 
-object. Once a proper dataset was available, the visualization was plotted via D3. The only other external resource used was ChatGPT, 
+on from one group member's previous work, which is explained further below. The data was cleaned and consolidated into a single JSON 
+object. Once a proper dataset was available, the visualization was plotted via D3. Extra visual encodings and designs were implemented 
+via the given .html file, while the overall site design was left as is. The only other external resource used was ChatGPT, 
 which aided in error analysis for certain coding issues that arose when shifting from python to java. 
 
 The development process was collaborative and work was distributed relatively evenly. Raveena Chibbler provided the base plot and 
