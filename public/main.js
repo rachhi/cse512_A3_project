@@ -186,8 +186,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   const projection = d3.geoAlbersUsa().fitSize([width, height], states);
   const path = d3.geoPath().projection(projection);
 
-  // Create a group to allow zooming
-  const g = svg.append("g");
+  const g = svg.append("g"); // group for zooming
 
   // Quantile binning
   const validData = customData.filter(d => d[varX] != null && d[varY] != null);
@@ -207,7 +206,6 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     return bivariateColors[value.y * 3 + value.x];
   };
 
-  // Draw counties
   g.append("g")
     .selectAll("path")
     .data(counties.features)
@@ -219,7 +217,6 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .on("mouseover", handleMouseOver_bimap)
     .on("mouseout", handleMouseOut_bimap);
 
-  // Draw state borders
   g.append("g")
     .selectAll("path")
     .data(states.features)
@@ -229,7 +226,6 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke-width", 1)
     .attr("d", path);
 
-  // Add zoom behavior
   const zoom1 = d3.zoom()
     .scaleExtent([1, 8])
     .on("zoom", (event) => {
@@ -237,7 +233,13 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     });
 
   svg.call(zoom1);
+
+  // Add Zoom Reset Button Behavior
+  d3.select("#reset-zoom-btn2").on("click", () => {
+    svg.transition().duration(750).call(zoom1.transform, d3.zoomIdentity);
+  });
 }
+
 
 // Draw or update map fill with transitions
 function drawMap(selectedVariable, metroFilter = "both") {
@@ -291,7 +293,6 @@ function handleMouseOver(event, d) {
       Obesity Prevalence: ${countyData.pct_obese ?? "N/A"}%
     `);
 }
-
 
 function handleMouseOut() {
   d3.select(this)
