@@ -322,68 +322,90 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 
-function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 35) {
-  const bilegend = d3.create("svg")
-    .attr("width", size * 3 + 60)
-    .attr("height", size * 3 + 50)
-    .attr("style", "font-size: 12px; font-family: sans-serif");
+function createBivariateLegendDiagonal(colors, labels = ["Low", "Medium", "High"], size = 30) {
+  const n = 3; // 3x3 matrix
+  const arrowId = "arrowhead";
 
-  const bicontainer = d3.select("#bimap-legend");
+  const width = size * n + 50;
+  const height = size * n + 50;
 
-  // Draw grid
-  for (let y = 0; y < 3; y++) {
-    for (let x = 0; x < 3; x++) {
-      bilegend.append("rect")
-        .attr("x", x * size)
-        .attr("y", (2 - y) * size)
+  const svg = d3.create("svg")
+    .attr("width", width)
+    .attr("height", height)
+    .attr("font-family", "sans-serif")
+    .attr("font-size", 10);
+
+  const g = svg.append("g")
+    .attr("transform", `translate(${width / 2}, ${height / 2}) rotate(-45)`);
+
+  // Define arrow marker
+  svg.append("defs").append("marker")
+    .attr("id", arrowId)
+    .attr("viewBox", "0 0 10 10")
+    .attr("refX", 6)
+    .attr("refY", 5)
+    .attr("markerWidth", 6)
+    .attr("markerHeight", 6)
+    .attr("orient", "auto")
+    .append("path")
+    .attr("d", "M0,0L10,5L0,10Z")
+    .attr("fill", "black");
+
+  // Add color squares
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      g.append("rect")
         .attr("width", size)
         .attr("height", size)
-        .attr("fill", colors[y * 3 + x])
-        .attr("stroke", "#333")
-        .attr("stroke-width", 0.5);
+        .attr("x", i * size - (n * size) / 2)
+        .attr("y", (n - 1 - j) * size - (n * size) / 2)
+        .attr("fill", colors[j * n + i])
+        .append("title")
+        .text(`X: ${labels[i] || ""}, Y: ${labels[j] || ""}`);
     }
   }
 
+  // Axes lines with arrow markers
+  g.append("line")
+    .attr("x1", -(n * size) / 2)
+    .attr("y1", (n * size) / 2)
+    .attr("x2", (n * size) / 2)
+    .attr("y2", (n * size) / 2)
+    .attr("stroke", "black")
+    .attr("stroke-width", 1.5)
+    .attr("marker-end", `url(#${arrowId})`);
+
+  g.append("line")
+    .attr("x1", -(n * size) / 2)
+    .attr("y1", (n * size) / 2)
+    .attr("x2", -(n * size) / 2)
+    .attr("y2", -(n * size) / 2)
+    .attr("stroke", "black")
+    .attr("stroke-width", 1.5)
+    .attr("marker-end", `url(#${arrowId})`);
+
   // Axis labels
-  bilegend.append("text")
-    .attr("x", size * 1.5)
-    .attr("y", size * 3 + 20)
+  svg.append("text")
+    .attr("x", width / 2)
+    .attr("y", height - 5)
     .attr("text-anchor", "middle")
-    .text("↑ Pct County in Food Desert →");
+    .attr("font-weight", "bold")
+    .text("Pop. In Food Desert →"); // Replace with your real label
 
-  bilegend.append("text")
-    .attr("x", size * 3 + 10)
-    .attr("y", size * 1.5)
-    .attr("text-anchor", "start")
-    .attr("dominant-baseline", "middle")
-    .attr("transform", `rotate(-90, ${size * 3 + 10}, ${size * 1.5})`)
-    .text("Title 1 Funding Per Child →");
+  svg.append("text")
+    .attr("x", 5)
+    .attr("y", height / 2)
+    .attr("text-anchor", "middle")
+    .attr("font-weight", "bold")
+    .attr("transform", `rotate(-90, 5, ${height / 2})`)
+    .text("↑ Funding Per Child"); // Replace with your real label
 
-  // X-axis scale text
-  labels.forEach((label, i) => {
-    bilegend.append("text")
-      .attr("x", i * size + size / 2)
-      .attr("y", size * 3 + 10)
-      .attr("text-anchor", "middle")
-      .text(label);
-  });
-
-  // Y-axis scale text
-  labels.slice().reverse().forEach((label, i) => {
-    bilegend.append("text")
-      .attr("x", -5)
-      .attr("y", i * size + size / 2)
-      .attr("text-anchor", "end")
-      .attr("dominant-baseline", "middle")
-      .text(label);
-  });
-
-  return bilegend.node();
+  return svg.node();
 }
 
 // Init
 createMap();
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
-const bilegend = createBivariateLegend(bivariateColors);
+const bilegend = createBivariateLegendDiagonal(bivariateColors, ["Low", "Med", "High"]);
 document.getElementById("bilegend-container").appendChild(bilegend);
