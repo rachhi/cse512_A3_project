@@ -386,5 +386,4 @@ createMap();
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
 const bilegend = createBivariateLegend(bivariateColors);
-document.getElementById("legend-container").appendChild(legend);
 document.getElementById("bilegend-container").appendChild(bilegend);
