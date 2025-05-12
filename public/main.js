@@ -156,17 +156,6 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   const projection = d3.geoAlbersUsa().fitSize([width, height], states);
   const path = d3.geoPath().projection(projection);
 
-  const tooltip = d3.select("body").append("div")
-    .attr("class", "tooltip")
-    .style("position", "absolute")
-    .style("pointer-events", "none")
-    .style("background", "rgba(0, 0, 0, 0.8)")
-    .style("color", "white")
-    .style("padding", "8px")
-    .style("border-radius", "4px")
-    .style("font-size", "12px")
-    .style("opacity", 0);
-
   const validData = customData.filter(d => d[varX] != null && d[varY] != null);
   const xQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varX])).range([0, 1, 2]);
   const yQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varY])).range([0, 1, 2]);
@@ -175,7 +164,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   for (const d of validData) {
     const x = xQuantile(+d[varX]);
     const y = yQuantile(+d[varY]);
-    valueMap.set(+d.fips, { x, y, data: d });
+    valueMap.set(+d.fips, { x, y });
   }
 
   const colorFor = (d) => {
@@ -191,29 +180,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("fill", colorFor)
     .attr("d", path)
     .attr("stroke", "#aaa")
-    .attr("stroke-width", 0.25)
-    .on("mouseover", function(event, d) {
-      d3.select(this).attr("stroke", "black").attr("stroke-width", 1);
-      const county = valueMap.get(+d.id)?.data;
-      if (!county) return;
-
-      tooltip
-        .style("opacity", 1)
-        .html(`
-          <strong>${county.name}, ${county.state}</strong><br>
-          ${varX}: ${county[varX] ?? "N/A"}<br>
-          ${varY}: ${county[varY] ?? "N/A"}
-        `);
-    })
-    .on("mousemove", function(event) {
-      tooltip
-        .style("left", (event.pageX + 10) + "px")
-        .style("top", (event.pageY - 28) + "px");
-    })
-    .on("mouseout", function() {
-      d3.select(this).attr("stroke", "#aaa").attr("stroke-width", 0.25);
-      tooltip.style("opacity", 0);
-    });
+    .attr("stroke-width", 0.25);
 
   svg.append("g")
     .selectAll("path")
@@ -355,7 +322,7 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 
 
-
+    
 }
 
 function createBivariateLegendDiagonal(colors, labels = [""], size = 24) {
