@@ -156,7 +156,7 @@ function handleMouseOver_bimap(event, d) {
       Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
       % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
       Avg. Title 1 Funds per Child: ${countyData.funds_per_child ?? "N/A"}<br>
-      ${countyData.metro_nonmetro ?? "N/A"}%
+      ${countyData.metro_nonmetro ?? "N/A"}
     `);
 }
 
