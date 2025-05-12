@@ -221,7 +221,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke-width", 1)
     .attr("d", path);
 
-    svg.append("g")
+  svg.append("g")
     .selectAll("path")
     .data(counties.features)
     .join("path")
@@ -232,14 +232,15 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .on("mouseover", handleMouseOver_bimap)
     .on("mouseout", handleMouseOut_bimap);
 
-  const zoom1 = d3.zoom()
-    .scaleExtent([1, 8])
-    .on("zoom", (event) => {
-      g.attr("transform", event.transform);
-    });
-  
-  // Apply zoom behavior
-  svg.call(zoom1);
+    const zoom1 = d3.zoom()
+      .scaleExtent([1, 8])
+      .on("zoom", (event) => {
+        g.attr("transform", event.transform);
+      });
+    
+    // Apply zoom behavior
+    svg.call(zoom1);
+    
 }
 
 // Draw or update map fill with transitions
