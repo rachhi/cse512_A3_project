@@ -138,6 +138,35 @@ const bivariateLabels = [
   "Low/High", "Med/High", "High/High"
 ];
 
+function handleMouseOver_bimap(event, d) {
+  const countyData = customData.find(row => +row.fips === +d.id);
+  if (!countyData) return; // Avoid null errors
+
+  d3.select(this)
+    .attr("stroke", "black")
+    .attr("stroke-width", 1.5);
+
+  tooltip.transition().duration(200).style("opacity", 1);
+
+  tooltip
+    .style("left", (event.pageX + 10) + "px")
+    .style("top", (event.pageY - 30) + "px")
+    .html(`
+      <strong>${countyData.name ?? "Unknown County"}, ${countyData.state ?? ""}</strong><br>
+      Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
+      % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
+      Obesity Prevalence: ${countyData.pct_obese ?? "N/A"}%
+    `);
+}
+
+function handleMouseOut_bimap() {
+  d3.select(this)
+    .attr("stroke", "#aaa")
+    .attr("stroke-width", 0.25);
+
+  tooltip.transition().duration(200).style("opacity", 0);
+}
+
 async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   customData = await loadData();
 
@@ -173,7 +202,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     return bivariateColors[value.y * 3 + value.x];
   };
 
-  svg.append("svg")
+  svg.append("g")
     .selectAll("path")
     .data(counties.features)
     .join("path")
@@ -182,7 +211,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25);
 
-  svg.append("svg")
+  svg.append("g")
     .selectAll("path")
     .data(states.features)
     .join("path")
@@ -191,54 +220,16 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke-width", 1)
     .attr("d", path);
 
-    tooltip = d3.select("body").append("div")
-    .attr("class", "tooltip")
-    .style("position", "absolute")
-    .style("pointer-events", "none")
-    .style("background", "rgba(0, 0, 0, 0.8)")
-    .style("color", "white")
-    .style("padding", "8px")
-    .style("border-radius", "4px")
-    .style("font-size", "12px")
-    .style("opacity", 0);
-
-  countySelection = svg.append("svg")
-    .attr("class", "counties")
+    svg.append("g")
     .selectAll("path")
     .data(counties.features)
     .join("path")
+    .attr("fill", colorFor)
     .attr("d", path)
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25)
-    .on("mouseover", handleMouseOver)
-    .on("mouseout", handleMouseOut);
-
-  svg.append("svg")
-    .attr("class", "states")
-    .selectAll("path")
-    .data(states.features)
-    .join("path")
-    .attr("fill", "none")
-    .attr("stroke", "black")
-    .attr("stroke-width", 1)
-    .attr("d", path);
-
-    const zoom = d3.zoom()
-    .scaleExtent([1, 8])
-    .on("zoom", (event) => {
-      svg.attr("transform", event.transform);
-    });
-  
-  // Apply zoom behavior
-  svg.call(zoom);
-  
-  // Double-click resets zoom
-  svg.on("dblclick.zoom", () => {
-    svg.transition()
-      .duration(750)
-      .call(zoom.transform, initialTransform);
-  });
-
+    .on("mouseover", handleMouseOver_bimap)
+    .on("mouseout", handleMouseOut_bimap);
 }
 
 // Draw or update map fill with transitions
