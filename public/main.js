@@ -231,6 +231,15 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke-width", 0.25)
     .on("mouseover", handleMouseOver_bimap)
     .on("mouseout", handleMouseOut_bimap);
+
+  const zoom1 = d3.zoom()
+    .scaleExtent([1, 8])
+    .on("zoom", (event) => {
+      g.attr("transform", event.transform);
+    });
+  
+  // Apply zoom behavior
+  svg.call(zoom1);
 }
 
 // Draw or update map fill with transitions
