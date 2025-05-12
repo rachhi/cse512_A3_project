@@ -186,6 +186,10 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   const projection = d3.geoAlbersUsa().fitSize([width, height], states);
   const path = d3.geoPath().projection(projection);
 
+  // Create a group to allow zooming
+  const g = svg.append("g");
+
+  // Quantile binning
   const validData = customData.filter(d => d[varX] != null && d[varY] != null);
   const xQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varX])).range([0, 1, 2]);
   const yQuantile = d3.scaleQuantile().domain(validData.map(d => +d[varY])).range([0, 1, 2]);
@@ -203,25 +207,8 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     return bivariateColors[value.y * 3 + value.x];
   };
 
-  svg.append("g")
-    .selectAll("path")
-    .data(counties.features)
-    .join("path")
-    .attr("fill", colorFor)
-    .attr("d", path)
-    .attr("stroke", "#aaa")
-    .attr("stroke-width", 0.25);
-
-  svg.append("g")
-    .selectAll("path")
-    .data(states.features)
-    .join("path")
-    .attr("fill", "none")
-    .attr("stroke", "black")
-    .attr("stroke-width", 1)
-    .attr("d", path);
-
-  svg.append("g")
+  // Draw counties
+  g.append("g")
     .selectAll("path")
     .data(counties.features)
     .join("path")
@@ -232,15 +219,24 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .on("mouseover", handleMouseOver_bimap)
     .on("mouseout", handleMouseOut_bimap);
 
-    const zoom1 = d3.zoom()
-      .scaleExtent([1, 8])
-      .on("zoom", (event) => {
-        svg.attr("transform", event.transform);
-      });
-    
-    // Apply zoom behavior
-    svg.call(zoom1);
-    
+  // Draw state borders
+  g.append("g")
+    .selectAll("path")
+    .data(states.features)
+    .join("path")
+    .attr("fill", "none")
+    .attr("stroke", "black")
+    .attr("stroke-width", 1)
+    .attr("d", path);
+
+  // Add zoom behavior
+  const zoom1 = d3.zoom()
+    .scaleExtent([1, 8])
+    .on("zoom", (event) => {
+      g.attr("transform", event.transform);
+    });
+
+  svg.call(zoom1);
 }
 
 // Draw or update map fill with transitions
