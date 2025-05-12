@@ -387,13 +387,13 @@ function createBivariateLegendDiagonal(colors, labels = [""], size = 24) {
     .attr("y", padding + fullSize + 20)
     .attr("text-anchor", "middle")
     .attr("font-weight", "bold")
-    .text("Pct. Pop. In Food Deserts");
+    .text("% In Food Deserts");
 
   svg.append("text")
     .attr("transform", `translate(${padding - 20}, ${padding + fullSize / 2}) rotate(-90)`)
     .attr("text-anchor", "middle")
     .attr("font-weight", "bold")
-    .text("Title 1 Funds Per Child");
+    .text("Funds Per Child");
 
   return svg.node();
 }
