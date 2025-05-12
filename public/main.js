@@ -155,6 +155,7 @@ function handleMouseOver_bimap(event, d) {
       <strong>${countyData.name ?? "Unknown County"}, ${countyData.state ?? ""}</strong><br>
       Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
       % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
+      Avg. Title 1 Funds per Child: ${countyData.funds_per_child ?? "N/A"}<br>
       Obesity Prevalence: ${countyData.pct_obese ?? "N/A"}%
     `);
 }
@@ -281,7 +282,6 @@ function handleMouseOver(event, d) {
       <strong>${countyData.name}, ${countyData.state}</strong><br>
       Median Income: $${countyData.median_hh_income?.toLocaleString() ?? "N/A"}<br>
       % in Food Desert: ${countyData.pct_pop_in_fooddesert ?? "N/A"}<br>
-      Avg. Title 1 Funds per Child: ${countyData.funds_per_child ?? "N/A"}<br>
       Obesity Prevalence: ${countyData.pct_obese ?? "N/A"}%
     `);
 }
