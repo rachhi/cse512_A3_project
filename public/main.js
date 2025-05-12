@@ -127,9 +127,9 @@ if (resetButton) {
 }
 
 const bivariateColors = [
-  "#f2e5f7", "#e3b9f4", "#d18de8",  // Low Y 
-  "#f2cfe6", "#dc99d3", "#c66bc1",  // Mid Y
-  "#f4a7ba", "#e85da0", "#d31c7d"   // High Y
+  "#e8e8e8", "#ace4e4", "#5ac8c8",  // Low Y 
+  "#dfb0d6", "#a5add3", "#5698b9",  // Mid Y
+  "#be64ac", "#8c62aa", "#3b4994"   // High Y
 ];
 
 const bivariateLabels = [
