@@ -173,7 +173,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     return bivariateColors[value.y * 3 + value.x];
   };
 
-  svg.append("g")
+  svg.append("svg")
     .selectAll("path")
     .data(counties.features)
     .join("path")
@@ -182,7 +182,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke", "#aaa")
     .attr("stroke-width", 0.25);
 
-  svg.append("g")
+  svg.append("svg")
     .selectAll("path")
     .data(states.features)
     .join("path")
@@ -191,7 +191,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke-width", 1)
     .attr("d", path);
 
-    ooltip = d3.select("body").append("div")
+    tooltip = d3.select("body").append("div")
     .attr("class", "tooltip")
     .style("position", "absolute")
     .style("pointer-events", "none")
@@ -202,7 +202,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .style("font-size", "12px")
     .style("opacity", 0);
 
-  countySelection = g.append("g")
+  countySelection = svg.append("svg")
     .attr("class", "counties")
     .selectAll("path")
     .data(counties.features)
@@ -213,7 +213,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .on("mouseover", handleMouseOver)
     .on("mouseout", handleMouseOut);
 
-  g.append("g")
+  svg.append("svg")
     .attr("class", "states")
     .selectAll("path")
     .data(states.features)
@@ -226,7 +226,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     const zoom = d3.zoom()
     .scaleExtent([1, 8])
     .on("zoom", (event) => {
-      g.attr("transform", event.transform);
+      svg.attr("transform", event.transform);
     });
   
   // Apply zoom behavior
@@ -238,7 +238,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
       .duration(750)
       .call(zoom.transform, initialTransform);
   });
-  
+
 }
 
 // Draw or update map fill with transitions
