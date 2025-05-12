@@ -322,21 +322,17 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 
-function createBivariateLegendDiagonal(colors, labels = ["Low", "Medium", "High"], size = 30) {
+function createBivariateLegendDiagonal(colors, labels = [""], size = 24) {
   const n = 3; // 3x3 matrix
   const arrowId = "arrowhead";
-
-  const width = size * n + 50;
-  const height = size * n + 50;
+  const padding = 40;
+  const fullSize = size * n;
 
   const svg = d3.create("svg")
-    .attr("width", width)
-    .attr("height", height)
+    .attr("width", fullSize + padding * 2)
+    .attr("height", fullSize + padding * 2)
     .attr("font-family", "sans-serif")
     .attr("font-size", 10);
-
-  const g = svg.append("g")
-    .attr("transform", `translate(${width / 2}, ${height / 2}) rotate(-45)`);
 
   // Define arrow marker
   svg.append("defs").append("marker")
@@ -351,54 +347,53 @@ function createBivariateLegendDiagonal(colors, labels = ["Low", "Medium", "High"
     .attr("d", "M0,0L10,5L0,10Z")
     .attr("fill", "black");
 
-  // Add color squares
-  for (let j = 0; j < n; j++) {
-    for (let i = 0; i < n; i++) {
-      g.append("rect")
-        .attr("width", size)
-        .attr("height", size)
-        .attr("x", i * size - (n * size) / 2)
-        .attr("y", (n - 1 - j) * size - (n * size) / 2)
-        .attr("fill", colors[j * n + i])
-        .append("title")
-        .text(`X: ${labels[i] || ""}, Y: ${labels[j] || ""}`);
-    }
-  }
+  const g = svg.append("g")
+    .attr("transform", `translate(${padding}, ${padding})`);
 
-  // Axes lines with arrow markers
+  // Draw legend boxes
+  d3.cross(d3.range(n), d3.range(n)).forEach(([i, j]) => {
+    g.append("rect")
+      .attr("width", size)
+      .attr("height", size)
+      .attr("x", i * size)
+      .attr("y", (n - 1 - j) * size)
+      .attr("fill", colors[j * n + i])
+      .append("title")
+      .text(`X: ${labels[i] || ""}, Y: ${labels[j] || ""}`);
+  });
+
+  // Axes with arrows
   g.append("line")
-    .attr("x1", -(n * size) / 2)
-    .attr("y1", (n * size) / 2)
-    .attr("x2", (n * size) / 2)
-    .attr("y2", (n * size) / 2)
+    .attr("x1", 0)
+    .attr("y1", fullSize)
+    .attr("x2", fullSize)
+    .attr("y2", fullSize)
     .attr("stroke", "black")
     .attr("stroke-width", 1.5)
     .attr("marker-end", `url(#${arrowId})`);
 
   g.append("line")
-    .attr("x1", -(n * size) / 2)
-    .attr("y1", (n * size) / 2)
-    .attr("x2", -(n * size) / 2)
-    .attr("y2", -(n * size) / 2)
+    .attr("x1", 0)
+    .attr("y1", fullSize)
+    .attr("x2", 0)
+    .attr("y2", 0)
     .attr("stroke", "black")
     .attr("stroke-width", 1.5)
     .attr("marker-end", `url(#${arrowId})`);
 
-  // Axis labels
+  // Labels
   svg.append("text")
-    .attr("x", width / 2)
-    .attr("y", height - 5)
+    .attr("x", padding + fullSize / 2)
+    .attr("y", padding + fullSize + 20)
     .attr("text-anchor", "middle")
     .attr("font-weight", "bold")
-    .text("Pop. In Food Desert →"); // Replace with your real label
+    .text("Pct. Pop. In Food Deserts");
 
   svg.append("text")
-    .attr("x", 5)
-    .attr("y", height / 2)
+    .attr("transform", `translate(${padding - 20}, ${padding + fullSize / 2}) rotate(-90)`)
     .attr("text-anchor", "middle")
     .attr("font-weight", "bold")
-    .attr("transform", `rotate(-90, 5, ${height / 2})`)
-    .text("↑ Funding Per Child"); // Replace with your real label
+    .text("Title 1 Funds Per Child");
 
   return svg.node();
 }
@@ -407,5 +402,5 @@ function createBivariateLegendDiagonal(colors, labels = ["Low", "Medium", "High"
 createMap();
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
-const bilegend = createBivariateLegendDiagonal(bivariateColors, ["Low", "Med", "High"]);
+const bilegend = createBivariateLegendDiagonal(bivariateColors, ['']);
 document.getElementById("bilegend-container").appendChild(bilegend);
