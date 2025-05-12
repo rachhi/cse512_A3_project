@@ -2,24 +2,27 @@
 
 The files in the [public](/public) directory are deployed to: https://cse512.pages.cs.washington.edu/25sp/a3/health-outcomes-related-to-food-security-and-government-assistance-across-us-counties
 
-Write Up Copied Below: 
+# Write Up Below: 
 
 Food stability, income disparity, and general health of the overall US population are all topics of major concern. 
 In this assignment, the overall question we aimed to answer is: Does our proximity to a variety of foods paired with 
 our average income(s) affect our general health? For our interactive image webpage, we used existing datasets from 
-the Rural Health Info page (https://www.ruralhealthinfo.org/) and the published US Census Surveys 
-(https://www.census.gov/programs-surveys/saipe/guidance-geographies/districts-counties.html) to try to understand how
-food security relates to health outcomes across the United States. To that end, we compiled measures of health, socio-economic status, 
-and goverment support; we combined datasets of diabetes prevalence, obesity prevalence, income measures, educational attainment, 
-and federal government support for public schools in the county. All features but the school funding were already organized by county. 
-As a proxy for federal support for school funding, we found a dataset of title 1 schools and school districts. The Title 1 Program 
-provides additional federal funding support for schools where more than 40% of the students are low-income or below the poverty line.
-To add this data to our existing dataset, we summed the total amount of Title 1 funding per school district in a county and calculated 
-the average amount of funding per low-income child in the county. Altogether, we hope this dataset can offer insight into the complex
-intersectionality of health outcomes, socio-economic status, and government support across the United States. Primary evaluation of our 
-depicted visualization answers our intended question, by showing that a lower income and closer proximity to a food desert does not 
-correlate directly to more funding in schools or lower obesity rates meaning residents cannot afford or get access to healthy foods 
-needed to improve their health. These results were best conveyed by the interactive aspects of our visualizations.
+the Rural Health Info page (https://www.ruralhealthinfo.org/), the published US Census Surveys 
+(https://www.census.gov/programs-surveys/saipe/guidance-geographies/districts-counties.html), and from a 2020 census related 
+to Title 1 funding (https://journalistsresource.org/economics/2020-census-title-i-maps/) to try to understand how
+food security relates to health outcomes across the United States. The latter dataset was also partial inspiration for 
+the format of our maps, though the visualization we published required more data cleaning and aggregation. To that end, 
+we compiled measures of health, socio-economic status, and goverment support; we combined datasets of diabetes prevalence, 
+obesity prevalence, income measures, educational attainment, and federal government support for public schools in the county. All 
+features but the school funding were already organized by county. As a proxy for federal support for school funding, we found a 
+dataset of title 1 schools and school districts. The Title 1 Program provides additional federal funding support for schools where 
+more than 40% of the students are low-income or below the poverty line. To add this data to our existing dataset, we summed the total 
+amount of Title 1 funding per school district in a county and calculated the average amount of funding per low-income child in the county. 
+Altogether, we hope this dataset can offer insight into the complex intersectionality of health outcomes, socio-economic status, and 
+government support across the United States. Primary evaluation of our depicted visualization answers our intended question, 
+by showing that a lower income and closer proximity to a food desert does not correlate directly to more funding in schools or 
+lower obesity rates meaning residents cannot afford or get access to healthy foods needed to improve their health. 
+These results were best conveyed by the interactive aspects of our visualizations.
 
 The design involves a base plot of the US, broken into individual counties. Users can choose which main variable they would like to 
 look at, including average income, percentage of population in a food desert, obesity prevalence, and Title 1 funding per child, 
@@ -49,3 +52,4 @@ developing the visualization, with troubleshooting and publishing taking an addi
 itself was fairly straightforward, but the error analysis when trying to upload it to the desired site and converting from pre-existing 
 python code to java was more difficult to execute. Overall, we believe that our visualization answers our question in an inviting and 
 concise manner, with the group work being beneficial to the development process.  
+
