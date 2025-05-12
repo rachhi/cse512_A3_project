@@ -235,7 +235,7 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     const zoom1 = d3.zoom()
       .scaleExtent([1, 8])
       .on("zoom", (event) => {
-        g.attr("transform", event.transform);
+        svg.attr("transform", event.transform);
       });
     
     // Apply zoom behavior
