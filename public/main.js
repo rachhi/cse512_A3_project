@@ -141,11 +141,11 @@ const bivariateLabels = [
 async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
   customData = await loadData();
 
-  const width = 600, height = 400;
+  const width = 1060, height = 700;
   const us = await d3.json("https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json");
   const counties = topojson.feature(us, us.objects.counties);
   const states = topojson.feature(us, us.objects.states);
-  
+
   const svg = d3.select(`#${containerId}`)
     .append("svg")
     .attr("width", width)
@@ -322,9 +322,68 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 
+function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 15) {
+  const bilegend = d3.create("svg")
+    .attr("width", size * 3 + 60)
+    .attr("height", size * 3 + 50)
+    .attr("style", "font-size: 12px; font-family: sans-serif");
+
+  const bicontainer = d3.select("#bimap-legend");
+
+  // Draw grid
+  for (let y = 0; y < 3; y++) {
+    for (let x = 0; x < 3; x++) {
+      bilegend.append("rect")
+        .attr("x", x * size)
+        .attr("y", (2 - y) * size)
+        .attr("width", size)
+        .attr("height", size)
+        .attr("fill", colors[y * 3 + x])
+        .attr("stroke", "#333")
+        .attr("stroke-width", 0.5);
+    }
+  }
+
+  // Axis labels
+  bilegend.append("text")
+    .attr("x", size * 1.5)
+    .attr("y", size * 3 + 20)
+    .attr("text-anchor", "middle")
+    .text("↑ Pct County in Food Desert →");
+
+  bilegend.append("text")
+    .attr("x", size * 3 + 10)
+    .attr("y", size * 1.5)
+    .attr("text-anchor", "start")
+    .attr("dominant-baseline", "middle")
+    .attr("transform", `rotate(-90, ${size * 3 + 10}, ${size * 1.5})`)
+    .text("Title 1 Funding Per Child →");
+
+  // X-axis scale text
+  labels.forEach((label, i) => {
+    bilegend.append("text")
+      .attr("x", i * size + size / 2)
+      .attr("y", size * 3 + 10)
+      .attr("text-anchor", "middle")
+      .text(label);
+  });
+
+  // Y-axis scale text
+  labels.slice().reverse().forEach((label, i) => {
+    bilegend.append("text")
+      .attr("x", -5)
+      .attr("y", i * size + size / 2)
+      .attr("text-anchor", "end")
+      .attr("dominant-baseline", "middle")
+      .text(label);
+  });
+
+  return bilegend.node();
+}
+
 // Init
 createMap();
 drawBivariateMap("pct_pop_in_fooddesert", "funds_per_child", "bivariate-map");
 
-const legend = createBivariateLegend(bivariateColors);
+// const legend = createBivariateLegend(bivariateColors);
 document.getElementById("legend-container").appendChild(legend);
