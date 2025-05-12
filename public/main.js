@@ -322,7 +322,7 @@ function createLegend(colorScale, selectedVariable) {
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
 }
 
-function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 15) {
+function createBivariateLegend(colors, labels = ["Low", "Medium", "High"], size = 35) {
   const bilegend = d3.create("svg")
     .attr("width", size * 3 + 60)
     .attr("height", size * 3 + 50)
