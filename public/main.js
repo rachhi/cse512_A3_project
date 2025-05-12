@@ -139,11 +139,13 @@ const bivariateLabels = [
 ];
 
 async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
+  customData = await loadData();
+
   const width = 600, height = 400;
   const us = await d3.json("https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json");
   const counties = topojson.feature(us, us.objects.counties);
   const states = topojson.feature(us, us.objects.states);
-
+  
   const svg = d3.select(`#${containerId}`)
     .append("svg")
     .attr("width", width)
