@@ -190,6 +190,47 @@ async function drawBivariateMap(varX, varY, containerId = "bivariate-map") {
     .attr("stroke", "black")
     .attr("stroke-width", 1)
     .attr("d", path);
+
+  tooltip = d3.select("body").append("div")
+    .attr("class", "tooltip")
+    .style("position", "absolute")
+    .style("pointer-events", "none")
+    .style("background", "rgba(0, 0, 0, 0.8)")
+    .style("color", "white")
+    .style("padding", "8px")
+    .style("border-radius", "4px")
+    .style("font-size", "12px")
+    .style("opacity", 0);
+
+  countySelection = g.append("g")
+    .attr("class", "counties")
+    .selectAll("path")
+    .data(counties.features)
+    .join("path")
+    .attr("d", path)
+    .attr("stroke", "#aaa")
+    .attr("stroke-width", 0.25)
+    .on("mouseover", handleMouseOver)
+    .on("mouseout", handleMouseOut);
+
+  g.append("g")
+    .attr("class", "states")
+    .selectAll("path")
+    .data(states.features)
+    .join("path")
+    .attr("fill", "none")
+    .attr("stroke", "black")
+    .attr("stroke-width", 1)
+    .attr("d", path);
+
+    const zoom = d3.zoom()
+    .scaleExtent([1, 8])
+    .on("zoom", (event) => {
+      g.attr("transform", event.transform);
+    });
+  
+  // Apply zoom behavior
+  svg.call(zoom);
 }
 
 // Draw or update map fill with transitions
@@ -320,6 +361,9 @@ function createLegend(colorScale, selectedVariable) {
     .attr("y", legendHeight + 30)
     .style("font-size", "12px")
     .text(selectedVariable.replace(/_/g, " ").toUpperCase());
+
+
+
 }
 
 function createBivariateLegendDiagonal(colors, labels = [""], size = 24) {
