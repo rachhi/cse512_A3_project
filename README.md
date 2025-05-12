@@ -44,6 +44,7 @@ object. Once a proper dataset was available, the visualization was plotted via D
 via the given .html file, while the overall site design was left as is. The only other external resource used was ChatGPT, 
 which aided in error analysis for certain coding issues that arose when shifting from python to java. 
 
+# Team Roles and Time Estimates: 
 The development process was collaborative and work was distributed relatively evenly. Raveena Chibbler provided the base plot and 
 data sets from previous work, cleaned all data, and developed tooltips for the plots. Rohit Kamath made the visualization with
 D3 in java, implemented the primary interactions, and assisted with other interactions. Anna Hale handled the visual encodings, 
